@@ -193,8 +193,10 @@ X = [Vec((0.0, 0.0)), Vec((1.0, 2.0)), Vec((2.0, -1.0)), Vec((3.5, 2.5)), Vec((5
 ξs = range(0, 4; length = 400)
 N = bspline_basis(Ξ, 2, ξs)
 C = N * X  # evaluate the curve: C(ξ) = ∑ N_A(ξ) X_A
-fig = plot(first.(X), last.(X); marker = :circle, linestyle = :dash, color = :gray, label = "control polygon")
-plot!(fig, first.(C), last.(C); label = "B-spline curve", aspect_ratio = :equal, size = (640, 360))
+fig = plot(first.(X), last.(X); marker = :circle, linestyle = :dash, color = :gray,
+           label = "control points and control polygon")
+plot!(fig, first.(C), last.(C); color = 1, label = "B-spline curve C(ξ)",
+      aspect_ratio = :equal, size = (640, 360), legend = :outerbottom)
 ```
 
 In isogeometric analysis, the unknown field is represented in the same way: the unknowns are
@@ -243,9 +245,13 @@ W = N * w                         # weight function W(ξ)
 R = (N .* w') ./ W                # NURBS basis functions
 C_nurbs = R * X
 C_bspline = N * X
-fig = plot(first.(X), last.(X); marker = :circle, linestyle = :dash, color = :gray, label = "control polygon")
-plot!(fig, first.(C_nurbs), last.(C_nurbs); label = "NURBS")
-plot!(fig, first.(C_bspline), last.(C_bspline); label = "B-spline (unit weights)", aspect_ratio = :equal, size = (400, 400))
+fig = plot(first.(X), last.(X); marker = :circle, linestyle = :dash, color = :gray,
+           label = "control polygon, weights (1, 1/√2, 1)")
+plot!(fig, first.(C_nurbs), last.(C_nurbs); color = 1, label = "NURBS curve (exact quarter circle)")
+plot!(fig, first.(C_bspline), last.(C_bspline); color = 2, linestyle = :dot,
+      label = "B-spline curve (unit weights)", aspect_ratio = :equal, size = (480, 540),
+      xlims = (-0.1, 1.15), ylims = (-0.1, 1.15),
+      legend = :outerbottom)
 ```
 
 The distance of the NURBS curve to the origin is one, to machine precision:

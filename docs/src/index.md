@@ -8,13 +8,6 @@ elements in Ferrite. Programs written with FerriteIGA therefore look almost exac
 Ferrite programs: degrees of freedom, boundary conditions, assembly and post-processing all
 work in the same way.
 
-!!! note
-    Please help improve this documentation -- if something confuses you, chances are you're
-    not alone. It's easy to do as you read along: just click on the "Edit on GitHub" link at
-    the top of each page, and then [edit the files directly in your browser](https://help.github.com/articles/editing-files-in-another-user-s-repository/).
-    Your changes will be vetted by developers before becoming permanent, so don't worry
-    about whether you might say something wrong.
-
 ## How the documentation is organized
 
 This high level view of the documentation structure will help you find what you are looking
